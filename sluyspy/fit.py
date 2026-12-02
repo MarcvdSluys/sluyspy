@@ -66,7 +66,7 @@ def np_polyfit_chi2(xvals, yvals, order, ysigmas=None, verbosity=0):
 
 
 
-def scipy_curvefit_chi2(fit_fun, xvals, yvals, coefs0, ysigmas=None, bounds=[-_np.inf,_np.inf], method=None, verbosity=0):
+def scipy_curvefit_chi2(fit_fun, xvals, yvals, coefs0, ysigmas=None, bounds=[-_np.inf,_np.inf], method=None, maxfev=None, verbosity=0):
     r"""Wrapper for SciPy's curve_fit, that returns the fitting coefficients and reduced chi^2.
        Print details if desired.
     
@@ -78,6 +78,7 @@ def scipy_curvefit_chi2(fit_fun, xvals, yvals, coefs0, ysigmas=None, bounds=[-_n
       ysigmas (float):     Array or scalar containing y sigmas/uncertainties (optional, defaults to None).
       bounds (tuple):      Pass parameter boundaries ([lower],[upper]) to curve_fit(): (optional; defaults to [-infty,infty]).
       method (str):        Pass fit method to curve_fit(): 'lm','trf','dogbox' (optional; defaults to None).
+      maxfev (int):        Pass maxfev to curve_fit(): max number of function evaluations (optional; defaults to None = SciPy default = 100*n_params).
       verbosity (int):     Verbosity:  0: quiet,
                                        1: print red.chi2 + mean \|abs/rel. differences\|,
                                        2: + fit coefficients,
@@ -100,8 +101,10 @@ def scipy_curvefit_chi2(fit_fun, xvals, yvals, coefs0, ysigmas=None, bounds=[-_n
     
     try:
         # Do the fit:
-        coefs, var_cov, infodict, mesg, ier = _curve_fit(fit_fun, xvals, yvals, p0=coefs0, sigma=ysigmas,
-                                                         bounds=bounds, method=method, full_output=True)
+        kwargs = dict(bounds=bounds, method=method, full_output=True)
+        if maxfev is not None:  # None = SciPy's default (curve_fit does not accept maxfev=None for method='lm')
+            kwargs['maxfev'] = maxfev
+        coefs, var_cov, infodict, mesg, ier = _curve_fit(fit_fun, xvals, yvals, p0=coefs0, sigma=ysigmas, **kwargs)
     
     # If call failed:
     except Exception as e:
