@@ -99,11 +99,11 @@ def start_plot(ptype='both', hsize=None,vsize=None, dark_bg=False, xkcd=False, t
     if fz is not None: _mpl.rcParams.update({'font.size': fz})        # Set font size for all text
     
     if serif:  # Use LaTeX-like serif font:
-        _plt.rcParams['font.family'] = 'serif'    # Normal text
-        _plt.rcParams['mathtext.fontset'] = 'cm'  # Math mode
+        _plt.rcParams['font.family'] = 'serif'             # Normal text
+        _plt.rcParams['mathtext.fontset'] = 'dejavuserif'  # Math mode
     else:      # (Re)set to sans (required if start_plot was called with serif before):
-        _plt.rcParams['font.family'] = 'sans-serif'
-        _plt.rcParams['mathtext.fontset'] = 'dejavusans'
+        _plt.rcParams['font.family'] = 'sans-serif'        # Normal text
+        _plt.rcParams['mathtext.fontset'] = 'dejavusans'   # Math mode
     
     if lw is not None: _mpl.rcParams.update({'lines.linewidth': lw})  # Set custom default line width
     fig = _plt.figure(figsize=(hsize,vsize), num=titlel)  # Custom size
