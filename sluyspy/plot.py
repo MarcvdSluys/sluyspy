@@ -22,7 +22,7 @@ import numpy.core as _np                # Get NumPy
 from .cli import error as _error
 
 
-def start_plot(ptype='both', hsize=None,vsize=None, dark_bg=False, xkcd=False, title='Python plot',
+def start_plot(ptype='both', hsize=None,vsize=None, hfac=1,vfac=1, dark_bg=False, xkcd=False, title='Python plot',
                fz=None,serif=False, lw=None, plot3d=False, man_zorder=True, cblind=True):
     """Start a matplotlib.pyplot plot with a choice of my favourite options.
     
@@ -30,6 +30,8 @@ def start_plot(ptype='both', hsize=None,vsize=None, dark_bg=False, xkcd=False, t
       ptype (str):        Plot type: 'screen', 'file', 'both' (a compromise; default), 'square' or 'org'.
       hsize (float):      Horizontal size of the figure (pixels if >50, hectopixels otherwise); can overrule setting by ptype.
       vsize (float):      Vertical size of the figure (pixels if >50, hectopixels otherwise); can overrule setting by ptype.
+      hfac (float):       Multiplication factor for the horizontal size of the figure, e.g. to adapt ptype (optional; defaults to 1).
+      vfac (float):       Multiplication factor for the vertical size of the figure, e.g. to adapt ptype (optional; defaults to 1).
     
       dark_bg (bool):     Use a dark background (optional, defaults to False).
       xkcd (bool):        Use XKCD style (optional, defaults to False).
@@ -89,6 +91,10 @@ def start_plot(ptype='both', hsize=None,vsize=None, dark_bg=False, xkcd=False, t
         _mpl.rcParams.update({'font.size': 12})       # Set font size for all text: small
     else:
         _error('Unknown plot type: '+ptype+', aborting.')
+    
+    # Apply scaling to figure size:
+    hsize *= hfac
+    vsize *= vfac
     
     # Find unique plot title ("number") - doublets cause mixed plots!
     titlel = title  # Local version
